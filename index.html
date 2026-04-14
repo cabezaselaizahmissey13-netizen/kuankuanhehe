@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cute Interactive 💖</title>
+
+<style>
+body {
+    font-family: "Comic Sans MS", cursive;
+    background: linear-gradient(to bottom right, #ffd6e7, #ffe6f0);
+    text-align: center;
+    margin: 0;
+    overflow: hidden;
+}
+
+.page {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+h1 {
+    color: #ff4d88;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff80aa;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #ff4d88;
+    transform: scale(1.1);
+}
+
+/* 💖 Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="ako-nalang-kasi.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Do you want to know something? 🥺💖</h1>
+    <button onclick="startMusic(); nextPage(2)">Yes 💕</button>
+    <button id="noBtn">No 😳</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <h1>Ako na lang kasi... 🥺💞<br>Ug ako nalang diay paking? 😭💖</h1>
+    <button onclick="nextPage(3)">Dili lang 😢</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>Sure ka? Luoy nakaayo ko diri 🥺💔</h1>
+    <button onclick="nextPage(4)">Sure ko, dili ko nimo 😭</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h1>Press 1 kung crush ko nimo 🥺💖</h1>
+    <button onclick="nextPage(5)">1 😍</button>
+    <button id="btn2">2 😭</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+    <h1>Yehey! Chat me na miss u 💖😍🥺</h1>
+</div>
+
+<script>
+let noBtn = document.getElementById("noBtn");
+let btn2 = document.getElementById("btn2");
+let hoverCount = 0;
+
+/* 💖 HEART CONFETTI */
+function createHearts() {
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = ["💖","💗","💘","💝","💕"][Math.floor(Math.random()*5)];
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+}
+
+/* Move buttons */
+noBtn.addEventListener("mouseover", function() {
+    moveButton(noBtn);
+});
+
+btn2.addEventListener("mouseover", function() {
+    if (hoverCount < 5) {
+        moveButton(btn2);
+        hoverCount++;
+    } else {
+        btn2.style.display = "none";
+        setTimeout(() => nextPage(5), 500);
+    }
+});
+
+function moveButton(btn) {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+/* Page switch */
+function nextPage(pageNum) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + pageNum).classList.add("active");
+
+    createHearts(); // 💖 hearts every page
+}
+
+/* Music */
+function startMusic() {
+    let music = document.getElementById("bgMusic");
+    music.volume = 1.0;
+    music.play().catch(() => {});
+}
+
+/* Initial hearts */
+createHearts();
+setInterval(createHearts, 2000);
+</script>
+
+</body>
+</html>
